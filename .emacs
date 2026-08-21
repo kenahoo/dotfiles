@@ -5,9 +5,7 @@
  ;; If there is more than one, they won't work right.
  '(custom-enabled-themes '(zenburn))
  '(custom-safe-themes
-   (quote
-    ("f5eb916f6bd4e743206913e6f28051249de8ccfd070eae47b5bde31ee813d55f" "dd4db38519d2ad7eb9e2f30bc03fba61a7af49a185edfd44e020aa5345e3dca7" default)))
- '(delete-selection-mode t)
+   '("9040edb21d65cef8a4a4763944304c1a6655e85aabb6e164db6d5ba4fc494a04" default))
  '(ess-default-style 'RStudio)
  '(ess-style 'RStudio)
  '(fill-column 110)
@@ -15,11 +13,8 @@
  '(org-alphabetical-lists t)
  '(org-html-postamble t)
  '(org-html-postamble-format
-   (quote
-    (("en" "<p class=\"author\">Author: %a (%e)</p>
-<p class=\"date\">Date: %T</p>
-"))))
- '(org-html-preamble-format (quote (("en" ""))))
+   '(("en" "<p class=\"author\">Author: %a (%e)</p>\12<p class=\"date\">Date: %T</p>\12")))
+ '(org-html-preamble-format '(("en" "")))
  '(org-list-allow-alphabetical t)
  '(org-src-preserve-indentation t)
  '(package-selected-packages
@@ -36,16 +31,12 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(minibuffer-prompt ((t (:foreground "magenta")))))
- '(diff-added-face ((t (:foreground "green"))))
- '(diff-changed-face ((t (:foreground "blue" :slant italic :weight bold))))
- '(diff-removed-face ((t (:foreground "red"))))
-
 (setq exec-path (append exec-path '("/usr/local/bin")))
 (add-to-list 'exec-path "/usr/local/bin")
 (add-to-list 'exec-path "/Library/TeX/texbin")
 
-(add-to-list 'default-frame-alist '(height . 40))
-(add-to-list 'default-frame-alist '(width . 100))
+(add-to-list 'default-frame-alist '(height . 45))
+(add-to-list 'default-frame-alist '(width . 140))
 
 ;; Use cperl-mode instead of perl-mode, it's better.
 (defalias 'perl-mode 'cperl-mode)
@@ -59,10 +50,6 @@
 (require 'package)
 (setq package-enable-at-startup nil)
 (add-to-list 'package-archives '("melpa" . "https://melpa.org/packages/"))
-(add-to-list 'package-archives '("org"   . "http://orgmode.org/elpa/"))
-(when (< emacs-major-version 24)
-  ;; For important compatibility libraries like cl-lib
-  (add-to-list 'package-archives '("gnu" . "http://elpa.gnu.org/packages/")))
 (package-initialize)
 
 ;; Bootstrap `use-package'
@@ -126,17 +113,12 @@
   :ensure t
   :mode "\\.yaml$")
 
-(use-package magit
-  :ensure t
-  :defer 2)
-
 (use-package apache-mode
   :mode "^\\.htaccess$"
   :ensure t)
 
 (use-package org
   :mode (("\\.org$" . org-mode))
-  :ensure org-plus-contrib
   :config
   (progn
     (setq org-html-head
@@ -172,7 +154,7 @@
      (org-babel-do-load-languages
       'org-babel-load-languages
       '((emacs-lisp . t)
-	(sh . t)
+	(shell . t)
 	(plantuml . t)
 	(R . t)
 	(dot . t)
@@ -182,7 +164,6 @@
 
 (global-set-key (kbd "M--") 'ess-smart-underscore)
 (global-set-key (kbd "C-/") 'comment-dwim)
-
 (global-set-key (kbd "s-/") 'comment-line)
 (global-set-key (kbd "s-d") 'kill-whole-line)
 
