@@ -84,7 +84,7 @@
 
 (use-package ssh-config-mode
   :ensure t
-  :mode "\\.ssh/config$")
+  :defer t)
 
 ;; (use-package c++-mode
 ;;   :mode (".glm$"))
