@@ -17,6 +17,17 @@ plugins=(
 zstyle ':omz:lib:directories' aliases no
 zstyle ':omz:lib:bzr' aliases no
 
+# Extra completion dirs, whichever exist on this machine (the (N/) qualifier
+# drops missing ones). Must be set before oh-my-zsh runs compinit.
+#   MacPorts zsh-completions, Homebrew (Apple Silicon / Intel), personal functions
+fpath=(
+    ~/.zfuncs(N/)
+    /opt/local/share/zsh/site-functions(N/)
+    /opt/homebrew/share/zsh/site-functions(N/)
+    /usr/local/share/zsh-completions(N/)
+    $fpath
+)
+
 source $ZSH/oh-my-zsh.sh
 
 # Unset this from oh-my-zsh's defaults
@@ -27,8 +38,6 @@ bindkey -e
 
 # https://github.com/ohmyzsh/ohmyzsh/issues/5642
 disable r
-
-zstyle :compinstall filename "$HOME/.zshrc"
 
 unset LS_COLORS
 
@@ -103,21 +112,8 @@ add_paths () {
 add_paths /usr/local
 
 
-if type brew &>/dev/null; then
-    autoload -Uz compinit
-    compinit
-
-    if [ -e "$_brew_home/vault" ]; then
-        complete -o nospace -C "$_brew_home/vault" vault
-    fi
-fi
-
-fpath=(~/.zfunc $fpath)
 path[1,0]=$HOME/bin  # Prepend
 
-
-# autoload -Uz compinit
-# compinit
 
 
 # Copy $1 to $2/$1, where $1 can include nested directories
@@ -143,9 +139,6 @@ export GPG_TTY=$(tty)
 if [[ $OSTYPE == darwin* ]]; then
     bindkey "^[[3~" delete-char
 fi
-
-autoload -U +X bashcompinit && bashcompinit
-
 
 
 # Case insensitive match
