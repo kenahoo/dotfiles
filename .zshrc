@@ -103,17 +103,17 @@ done
 
 export LESS=-eiMqR
 
-add_paths () {
-    if [ -d "$1" ]; then
-        path=("$1/bin" "$1/sbin" $path)
-    fi
-}
 
-add_paths /usr/local
-
-
-path[1,0]=$HOME/bin  # Prepend
-
+# Extra PATH dirs, whichever exist on this machine ((N/) drops missing ones).
+# typeset -U keeps only the first copy of any duplicate entry.
+typeset -U path
+path=(
+    ~/bin(N/)
+    $path
+    /usr/local/sbin(N/)
+    ~/.local/bin(N/)
+    /Applications/Gnucash.app/Contents/Resources/bin(N/)
+)
 
 
 # Copy $1 to $2/$1, where $1 can include nested directories
